@@ -1,0 +1,12 @@
+﻿<Window x:Class="automata9._1.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:automata9._1"
+        mc:Ignorable="d"
+        Title="Мудрецы" Height="840px" Width="780px" Background="#555555" Icon="C:\Projects\AutomataTheory\automata9.1\chopsticks.ico">
+    <Grid>
+        <Canvas x:Name="vCanvas" Background="White" Margin="10px,10px,10px,10px" MouseLeftButtonDown="Start_Click" MouseRightButtonDown="Stop_Click"/>
+    </Grid>
+</Window>

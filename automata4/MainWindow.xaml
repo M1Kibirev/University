@@ -1,0 +1,129 @@
+﻿<Window x:Class="automata4.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:automata4"
+        mc:Ignorable="d"
+        Title="Светофор" 
+        Height="450" 
+        Width="420"
+        MaxHeight="450"
+        MinHeight="450"
+        MaxWidth="420"
+        MinWidth="420"
+        Background="DeepSkyBlue"
+        Icon="C:\Projects\AutomataTheory\automata4\traffic-light.ico">
+    <Grid>
+        <Canvas>
+            <Ellipse Height="56" Canvas.Left="18" Fill="White" Stroke="White" Canvas.Top="185" Width="183" HorizontalAlignment="Left" VerticalAlignment="Top"/>
+            <Ellipse Height="56" Canvas.Left="55" Fill="White" Stroke="White" Canvas.Top="204" Width="183" HorizontalAlignment="Left" VerticalAlignment="Top"/>
+            <Ellipse Height="56" Canvas.Left="156" Fill="White" Stroke="White" Canvas.Top="58" Width="182" HorizontalAlignment="Left" VerticalAlignment="Top"/>
+            <Ellipse Height="56" Canvas.Left="252" Fill="White" Stroke="White" Canvas.Top="42" Width="183" HorizontalAlignment="Left" VerticalAlignment="Top"/>
+            <Ellipse Height="56" Canvas.Left="289" Fill="White" Stroke="White" Canvas.Top="61" Width="183" HorizontalAlignment="Left" VerticalAlignment="Top"/>
+            <Rectangle Height="300" 
+                       Width="100" 
+                       Canvas.Left="145" 
+                       Canvas.Top="67" 
+                       Stroke="Black" 
+                       StrokeThickness="2"
+                        Fill="#111111"
+                       HorizontalAlignment="Center" 
+                       VerticalAlignment="Top"
+                       RadiusX="10"
+                       RadiusY="10"/>
+            <Ellipse Name="vRed" Height="86" Canvas.Left="152" Fill="Black" StrokeThickness="3" Stroke="Black" Canvas.Top="74" Width="86"/>
+            <Ellipse Name="vYellow" Height="86" Canvas.Left="152" Fill="Black" StrokeThickness="3" Stroke="Black" Canvas.Top="174" Width="86" HorizontalAlignment="Left" VerticalAlignment="Center"/>
+            <Ellipse Name="vGreen" Height="86" Canvas.Left="152" Fill="Black" StrokeThickness="3" Stroke="Black" Canvas.Top="274" Width="86" HorizontalAlignment="Left" VerticalAlignment="Center"/>
+            <Rectangle Height="14" 
+                Width="324" 
+                Canvas.Top="35" 
+                Stroke="Black" 
+                StrokeThickness="2"
+                Fill="#111111"
+                HorizontalAlignment="Left" 
+                VerticalAlignment="Center"/>
+            <Rectangle Height="31" 
+                Width="18" 
+                Canvas.Top="40" 
+                Stroke="Black" 
+                StrokeThickness="2"
+                Fill="#111111"
+                HorizontalAlignment="Center" VerticalAlignment="Top" Canvas.Left="186"/>
+            <Label x:Name="vTimer" 
+                   Content="99" 
+                   Canvas.Left="162" 
+                   Canvas.Top="179" 
+                   Height="74" 
+                   Width="74" 
+                   FontSize="64"
+                   HorizontalContentAlignment="Right"
+                   VerticalContentAlignment="Center" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            <Ellipse Height="228" 
+                     Canvas.Left="356" 
+                     Fill="YellowGreen" 
+                     Stroke="YellowGreen" 
+                     Canvas.Top="307" 
+                     Width="66" 
+                     HorizontalAlignment="Left" 
+                     VerticalAlignment="Center"/>
+            <Rectangle Height="126" 
+                Width="6" 
+                Canvas.Top="346" 
+                Stroke="SaddleBrown" 
+                StrokeThickness="2"
+                Fill="SaddleBrown"
+                Canvas.Left="386" HorizontalAlignment="Left" VerticalAlignment="Center"/>
+            <Ellipse Height="228" 
+                Canvas.Left="290" 
+                Fill="DarkOrange" 
+                Stroke="DarkOrange" 
+                Canvas.Top="331" 
+                Width="67" 
+                     HorizontalAlignment="Left" VerticalAlignment="Top"/>
+            <Rectangle Height="126" 
+                Width="6" 
+                Canvas.Top="382" 
+                Stroke="SaddleBrown" 
+                StrokeThickness="2"
+                Fill="SaddleBrown"
+                Canvas.Left="321" HorizontalAlignment="Left" VerticalAlignment="Top"/>
+            <Ellipse Height="228" 
+                Canvas.Left="62" 
+                Fill="YellowGreen" 
+                Stroke="YellowGreen" 
+                Canvas.Top="358" 
+                Width="68" 
+                     HorizontalAlignment="Center" VerticalAlignment="Top"/>
+            <Rectangle Height="150" 
+                Width="6" 
+                Canvas.Top="397" 
+                Stroke="SaddleBrown" 
+                StrokeThickness="2"
+                Fill="SaddleBrown"
+                Canvas.Left="93" HorizontalAlignment="Left" VerticalAlignment="Top"/>
+            <Ellipse Height="228" 
+                Canvas.Left="-13" 
+                Fill="DarkOrange" 
+                Stroke="DarkOrange" 
+                Canvas.Top="319" 
+                Width="67" 
+                     HorizontalAlignment="Left" VerticalAlignment="Top"/>
+            <Rectangle Height="126" 
+                Width="6" 
+                Canvas.Top="370" 
+                Stroke="SaddleBrown" 
+                StrokeThickness="2"
+                Fill="SaddleBrown"
+                Canvas.Left="18" HorizontalAlignment="Left" VerticalAlignment="Top"/>
+            <Ellipse Height="36" Canvas.Left="321" Fill="Black" StrokeThickness="3" Stroke="Black" Width="35" HorizontalAlignment="Center" VerticalAlignment="Top" Canvas.Top="24"/>
+            <Ellipse Height="5" Canvas.Left="308" Fill="Black" StrokeThickness="3" Stroke="Black" Width="7" Canvas.Top="217" HorizontalAlignment="Left" VerticalAlignment="Top"/>
+            <Ellipse Height="5" Canvas.Left="321" Fill="Black" StrokeThickness="3" Stroke="Black" Width="7" Canvas.Top="221" HorizontalAlignment="Center" VerticalAlignment="Top"/>
+            <Ellipse Height="5" Canvas.Left="304" Fill="Black" StrokeThickness="3" Stroke="Black" Width="7" Canvas.Top="227" HorizontalAlignment="Left" VerticalAlignment="Top"/>
+            <Ellipse Height="5" Canvas.Left="335" Fill="Black" StrokeThickness="3" Stroke="Black" Width="7" Canvas.Top="227" HorizontalAlignment="Left" VerticalAlignment="Top"/>
+            <Ellipse Height="5" Canvas.Left="301" Fill="Black" StrokeThickness="3" Stroke="Black" Width="7" Canvas.Top="237" HorizontalAlignment="Left" VerticalAlignment="Top"/>
+        </Canvas>
+        <Ellipse Fill="Black" StrokeThickness="3" Stroke="Black" Margin="347,233,66,196"/>
+
+    </Grid>
+</Window>

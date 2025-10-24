@@ -1,0 +1,78 @@
+﻿<Window x:Class="automata7._2.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:automata7._2"
+        mc:Ignorable="d"
+        Title="Система массового обслуживания" 
+        Height="450" 
+        Width="800" 
+        Icon="C:\Projects\AutomataTheory\automata7.2\dollar.ico"
+        Background="#555555">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="19*"/>
+            <ColumnDefinition Width="6*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Визуальное отображение -->
+
+        <Canvas x:Name="vCanvas" Background="White" Margin="10,10,10,10">
+            <!--
+                <Rectangle x:Name="vStart" Height="50px" Canvas.Left="10" Canvas.Top="182" Width="50px" Fill="LightGray"/>
+                <Rectangle x:Name="vUnprocessed" Height="50px" Canvas.Left="10" Canvas.Top="354" Width="50px" Fill="LightGray"/>
+                <Rectangle x:Name="vProcessed" Height="50px" Canvas.Left="528" Canvas.Top="182" Width="50px" Fill="LightGray"/>
+
+                <Rectangle x:Name="vHandler1" Height="50px" Canvas.Left="404" Canvas.Top="72" Width="50px" Fill="Transparent" Stroke="Black"/>
+                <Rectangle x:Name="vHandler2" Height="50px" Canvas.Left="404" Canvas.Top="182" Width="50px" Fill="Transparent" Stroke="Black"/>
+                <Rectangle x:Name="vHandler3" Height="50px" Canvas.Left="404" Canvas.Top="292" Width="50px" Fill="Transparent" Stroke="Black"/>
+
+                <Rectangle x:Name="vQueue1_1" Height="50px" Canvas.Left="349" Canvas.Top="72" Width="50px" Fill="LightGray"/>
+                <Rectangle x:Name="vQueue1_2" Height="50px" Canvas.Left="294" Canvas.Top="72" Width="50px" Fill="LightGray"/>
+                <Rectangle x:Name="vQueue1_3" Height="50px" Canvas.Left="239" Canvas.Top="72" Width="50px" Fill="LightGray"/>
+                <Rectangle x:Name="vQueue1_4" Height="50px" Canvas.Left="184" Canvas.Top="72" Width="50px" Fill="LightGray"/>
+                <Rectangle x:Name="vQueue1_5" Height="50px" Canvas.Left="129" Canvas.Top="72" Width="50px" Fill="LightGray"/>
+                <Rectangle x:Name="vQueue2_1" Height="50px" Canvas.Left="349" Canvas.Top="182" Width="50px" Fill="LightGray"/>
+                <Rectangle x:Name="vQueue2_2" Height="50px" Canvas.Left="294" Canvas.Top="182" Width="50px" Fill="LightGray"/>
+                <Rectangle x:Name="vQueue2_3" Height="50px" Canvas.Left="239" Canvas.Top="182" Width="50px" Fill="LightGray"/>
+                <Rectangle x:Name="vQueue2_4" Height="50px" Canvas.Left="184" Canvas.Top="182" Width="50px" Fill="LightGray"/>
+                <Rectangle x:Name="vQueue2_5" Height="50px" Canvas.Left="129" Canvas.Top="182" Width="50px" Fill="LightGray"/>
+                <Rectangle x:Name="vQueue3_1" Height="50px" Canvas.Left="349" Canvas.Top="292" Width="50px" Fill="LightGray"/>
+                <Rectangle x:Name="vQueue3_2" Height="50px" Canvas.Left="294" Canvas.Top="292" Width="50px" Fill="LightGray"/>
+                <Rectangle x:Name="vQueue3_3" Height="50px" Canvas.Left="239" Canvas.Top="292" Width="50px" Fill="LightGray"/>
+                <Rectangle x:Name="vQueue3_4" Height="50px" Canvas.Left="184" Canvas.Top="292" Width="50px" Fill="LightGray"/>
+                <Rectangle x:Name="vQueue3_5" Height="50px" Canvas.Left="129" Canvas.Top="292" Width="50px" Fill="LightGray"/>
+            -->
+        </Canvas>
+
+        <!-- Взаимодействие с системой -->
+
+        <StackPanel Grid.Column="1" HorizontalAlignment="Center" Margin="0,0,0,10" Orientation="Vertical" VerticalAlignment="Bottom">
+
+            <TextBox x:Name="vInterval" Text="500" FontFamily="Arial" FontSize="16" Width="172"/>
+            <TextBox x:Name="vRequestCount" Text="300" FontFamily="Arial" FontSize="16" Width="172" Margin="0,5,0,0"/>
+            <Button x:Name="vLaunch" Height="30" Width="172" Content="Запустить" FontFamily="Arial" FontSize="16" Click="Launch_Click" Margin="0,5,0,0"/>
+            <Button x:Name="vReset" Height="30" Width="172" Content="Сбросить" FontFamily="Arial" FontSize="16" Click="Reset_Click" Margin="0,5,0,0"/>
+
+        </StackPanel>
+
+        <!-- Нагрузка системы -->
+
+        <StackPanel Grid.Column="1" HorizontalAlignment="Left" Orientation="Vertical" VerticalAlignment="Top" Margin="10,10,0,0">
+
+            <TextBox x:Name="vLoad0" Text="0.10" Width="45" HorizontalContentAlignment="Center" FontFamily="Arial" FontSize="16" Margin="0,5,0,0"/>
+            <TextBox x:Name="vLoad1" Text="0.10" Width="45" HorizontalContentAlignment="Center" FontFamily="Arial" FontSize="16" Margin="0,5,0,0"/>
+            <TextBox x:Name="vLoad2" Text="0.10" Width="45" HorizontalContentAlignment="Center" FontFamily="Arial" FontSize="16" Margin="0,5,0,0"/>
+            <TextBox x:Name="vLoad3" Text="0.10" Width="45" HorizontalContentAlignment="Center" FontFamily="Arial" FontSize="16" Margin="0,5,0,0"/>
+            <TextBox x:Name="vLoad4" Text="0.10" Width="45" HorizontalContentAlignment="Center" FontFamily="Arial" FontSize="16" Margin="0,5,0,0"/>
+            <TextBox x:Name="vLoad5" Text="0.10" Width="45" HorizontalContentAlignment="Center" FontFamily="Arial" FontSize="16" Margin="0,5,0,0"/>
+            <TextBox x:Name="vLoad6" Text="0.10" Width="45" HorizontalContentAlignment="Center" FontFamily="Arial" FontSize="16" Margin="0,5,0,0"/>
+            <TextBox x:Name="vLoad7" Text="0.10" Width="45" HorizontalContentAlignment="Center" FontFamily="Arial" FontSize="16" Margin="0,5,0,0"/>
+            <TextBox x:Name="vLoad8" Text="0.10" Width="45" HorizontalContentAlignment="Center" FontFamily="Arial" FontSize="16" Margin="0,5,0,0"/>
+            <TextBox x:Name="vLoad9" Text="0.10" Width="45" HorizontalContentAlignment="Center" FontFamily="Arial" FontSize="16" Margin="0,5,0,0"/>
+
+        </StackPanel>
+
+    </Grid>
+</Window>

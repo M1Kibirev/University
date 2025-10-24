@@ -1,0 +1,178 @@
+﻿<Window x:Class="automata7.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:automata7"
+        xmlns:oxy="http://oxyplot.org/wpf"
+        mc:Ignorable="d"
+        Title="Система массового обслуживания" Height="467" Width="1454"
+        Background="#444444">
+    <Grid>
+        <!-- Наименования заявок -->
+        <Label Content="Снятие средств:" HorizontalAlignment="Left" Margin="9,34,0,0" VerticalAlignment="Top"
+            Foreground="White" FontFamily="Arial" Width="197" HorizontalContentAlignment="Right"/>
+        <Label Content="Внесение средств:" HorizontalAlignment="Left" Margin="9,58,0,0" VerticalAlignment="Top"
+            Foreground="White" FontFamily="Arial" Width="197" HorizontalContentAlignment="Right"/>
+        <Label Content="Оплата коммуникальных услуг:" HorizontalAlignment="Left" Margin="9,82,0,0" VerticalAlignment="Top"
+            Foreground="White" FontFamily="Arial" Width="197" HorizontalContentAlignment="Right"/>
+        <Label Content="Консультация по кредитам:" HorizontalAlignment="Left" Margin="9,106,0,0" VerticalAlignment="Top"
+            Foreground="White" FontFamily="Arial" Width="197" HorizontalContentAlignment="Right"/>
+        <Label Content="Перевод между счетами:" HorizontalAlignment="Left" Margin="9,130,0,0" VerticalAlignment="Top"
+            Foreground="White" FontFamily="Arial" Width="197" HorizontalContentAlignment="Right"/>
+        <Label Content="Запрос выписки по счету:" HorizontalAlignment="Left" Margin="9,154,0,0" VerticalAlignment="Top"
+            Foreground="White" FontFamily="Arial" Width="197" HorizontalContentAlignment="Right"/>
+        <Label Content="Заявка на ипотеку:" HorizontalAlignment="Left" Margin="9,178,0,0" VerticalAlignment="Top"
+            Foreground="White" FontFamily="Arial" Width="197" HorizontalContentAlignment="Right"/>
+        <Label Content="Открытие счета:" HorizontalAlignment="Left" Margin="9,202,0,0" VerticalAlignment="Top"
+            Foreground="White" FontFamily="Arial" Width="197" HorizontalContentAlignment="Right"/>
+        <Label Content="Операция обмена валюты:" HorizontalAlignment="Left" Margin="9,226,0,0" VerticalAlignment="Top"
+            Foreground="White" FontFamily="Arial" Width="197" HorizontalContentAlignment="Right"/>
+        <Label Content="Запрос на блокировку карты:" HorizontalAlignment="Left" Margin="9,250,0,0" VerticalAlignment="Top"
+            Foreground="White" FontFamily="Arial" Width="197" HorizontalContentAlignment="Right"/>
+
+        <!-- Заголовки -->
+        <Label Name="FrequencyLabel" Content="Частота (%)" HorizontalAlignment="Left" Margin="213,10,0,0" VerticalAlignment="Top"
+            Foreground="White" FontFamily="Arial" Width="83" HorizontalContentAlignment="Center"/>
+        <Label Name="DurationLabel" Content="Длительность (м)" HorizontalAlignment="Left" Margin="302,10,0,0" VerticalAlignment="Top"
+            Foreground="White" FontFamily="Arial" Width="122" HorizontalContentAlignment="Center"/>
+        <Label Name="LoadLabel" Content="Нагрузка" HorizontalAlignment="Left" Margin="521,10,0,0" VerticalAlignment="Top"
+            Foreground="White" FontFamily="Arial" Width="83" HorizontalContentAlignment="Center"/>
+
+        <!-- Эдиты для частоты заявок-->
+        <TextBox x:Name="InputFrequency1" HorizontalAlignment="Left" Margin="211,37,0,0" TextWrapping="Wrap" Text="0,19" VerticalAlignment="Top" Width="83"/>
+        <TextBox x:Name="InputFrequency2" HorizontalAlignment="Left" Margin="211,61,0,0" TextWrapping="Wrap" Text="0,16" VerticalAlignment="Top" Width="83"/>
+        <TextBox x:Name="InputFrequency3" HorizontalAlignment="Left" Margin="211,85,0,0" TextWrapping="Wrap" Text="0,14" VerticalAlignment="Top" Width="83"/>
+        <TextBox x:Name="InputFrequency4" HorizontalAlignment="Left" Margin="211,109,0,0" TextWrapping="Wrap" Text="0,12" VerticalAlignment="Top" Width="83"/>
+        <TextBox x:Name="InputFrequency5" HorizontalAlignment="Left" Margin="211,133,0,0" TextWrapping="Wrap" Text="0,12" VerticalAlignment="Top" Width="83"/>
+        <TextBox x:Name="InputFrequency6" HorizontalAlignment="Left" Margin="211,157,0,0" TextWrapping="Wrap" Text="0,10" VerticalAlignment="Top" Width="83"/>
+        <TextBox x:Name="InputFrequency7" HorizontalAlignment="Left" Margin="211,181,0,0" TextWrapping="Wrap" Text="0,07" VerticalAlignment="Top" Width="83"/>
+        <TextBox x:Name="InputFrequency8" HorizontalAlignment="Left" Margin="211,205,0,0" TextWrapping="Wrap" Text="0,05" VerticalAlignment="Top" Width="83"/>
+        <TextBox x:Name="InputFrequency9" HorizontalAlignment="Left" Margin="211,229,0,0" TextWrapping="Wrap" Text="0,03" VerticalAlignment="Top" Width="83"/>
+        <TextBox x:Name="InputFrequency10" HorizontalAlignment="Left" Margin="211,253,0,0" TextWrapping="Wrap" Text="0,02" VerticalAlignment="Top" Width="83"/>
+
+        <!-- Эдиты для длительности заявки -->
+        <TextBox x:Name="InputDuration1" HorizontalAlignment="Left" Margin="299,37,0,0" TextWrapping="Wrap" Text="5" VerticalAlignment="Top" Width="123"/>
+        <TextBox x:Name="InputDuration2" HorizontalAlignment="Left" Margin="299,61,0,0" TextWrapping="Wrap" Text="5" VerticalAlignment="Top" Width="123"/>
+        <TextBox x:Name="InputDuration3" HorizontalAlignment="Left" Margin="299,85,0,0" TextWrapping="Wrap" Text="10" VerticalAlignment="Top" Width="123"/>
+        <TextBox x:Name="InputDuration4" HorizontalAlignment="Left" Margin="299,109,0,0" TextWrapping="Wrap" Text="15" VerticalAlignment="Top" Width="123"/>
+        <TextBox x:Name="InputDuration5" HorizontalAlignment="Left" Margin="299,133,0,0" TextWrapping="Wrap" Text="10" VerticalAlignment="Top" Width="123"/>
+        <TextBox x:Name="InputDuration6" HorizontalAlignment="Left" Margin="299,157,0,0" TextWrapping="Wrap" Text="5" VerticalAlignment="Top" Width="123"/>
+        <TextBox x:Name="InputDuration7" HorizontalAlignment="Left" Margin="299,181,0,0" TextWrapping="Wrap" Text="40" VerticalAlignment="Top" Width="123"/>
+        <TextBox x:Name="InputDuration8" HorizontalAlignment="Left" Margin="299,205,0,0" TextWrapping="Wrap" Text="20" VerticalAlignment="Top" Width="123"/>
+        <TextBox x:Name="InputDuration9" HorizontalAlignment="Left" Margin="299,229,0,0" TextWrapping="Wrap" Text="15" VerticalAlignment="Top" Width="123"/>
+        <TextBox x:Name="InputDuration10" HorizontalAlignment="Left" Margin="299,253,0,0" TextWrapping="Wrap" Text="5" VerticalAlignment="Top" Width="123"/>
+
+        <!-- Часы работы -->
+        <Label Content="10:00 - 11:00:" HorizontalAlignment="Left" Margin="424,34,0,0" VerticalAlignment="Top"
+            Foreground="White" FontFamily="Arial" Width="92" HorizontalContentAlignment="Right"/>
+        <Label Content="11:00 - 12:00:" HorizontalAlignment="Left" Margin="424,58,0,0" VerticalAlignment="Top"
+            Foreground="White" FontFamily="Arial" Width="92" HorizontalContentAlignment="Right"/>
+        <Label Content="12:00 - 13:00:" HorizontalAlignment="Left" Margin="424,82,0,0" VerticalAlignment="Top"
+            Foreground="White" FontFamily="Arial" Width="92" HorizontalContentAlignment="Right"/>
+        <Label Content="13:00 - 14:00:" HorizontalAlignment="Left" Margin="424,106,0,0" VerticalAlignment="Top"
+            Foreground="White" FontFamily="Arial" Width="92" HorizontalContentAlignment="Right"/>
+        <Label Content="14:00 - 15:00:" HorizontalAlignment="Left" Margin="424,130,0,0" VerticalAlignment="Top"
+            Foreground="White" FontFamily="Arial" Width="92" HorizontalContentAlignment="Right"/>
+        <Label Content="15:00 - 16:00:" HorizontalAlignment="Left" Margin="424,154,0,0" VerticalAlignment="Top"
+            Foreground="White" FontFamily="Arial" Width="92" HorizontalContentAlignment="Right"/>
+        <Label Content="16:00 - 17:00:" HorizontalAlignment="Left" Margin="424,178,0,0" VerticalAlignment="Top"
+            Foreground="White" FontFamily="Arial" Width="92" HorizontalContentAlignment="Right"/>
+        <Label Content="17:00 - 18:00:" HorizontalAlignment="Left" Margin="424,202,0,0" VerticalAlignment="Top"
+            Foreground="White" FontFamily="Arial" Width="92" HorizontalContentAlignment="Right"/>
+        <Label Content="18:00 - 19:00:" HorizontalAlignment="Left" Margin="424,226,0,0" VerticalAlignment="Top"
+            Foreground="White" FontFamily="Arial" Width="92" HorizontalContentAlignment="Right"/>
+        <Label Content="19:00 - 20:00:" HorizontalAlignment="Left" Margin="424,250,0,0" VerticalAlignment="Top"
+            Foreground="White" FontFamily="Arial" Width="92" HorizontalContentAlignment="Right"/>
+
+        <!-- Эдиты нагрузки банковского отделения -->
+        <TextBox x:Name="InputLoad1" HorizontalAlignment="Left" Margin="521,37,0,0" TextWrapping="Wrap" Text="0,05" VerticalAlignment="Top" Width="83"/>
+        <TextBox x:Name="InputLoad2" HorizontalAlignment="Left" Margin="521,61,0,0" TextWrapping="Wrap" Text="0,10" VerticalAlignment="Top" Width="83"/>
+        <TextBox x:Name="InputLoad3" HorizontalAlignment="Left" Margin="521,85,0,0" TextWrapping="Wrap" Text="0,20" VerticalAlignment="Top" Width="83"/>
+        <TextBox x:Name="InputLoad4" HorizontalAlignment="Left" Margin="521,109,0,0" TextWrapping="Wrap" Text="0,10" VerticalAlignment="Top" Width="83"/>
+        <TextBox x:Name="InputLoad5" HorizontalAlignment="Left" Margin="521,133,0,0" TextWrapping="Wrap" Text="0,05" VerticalAlignment="Top" Width="83"/>
+        <TextBox x:Name="InputLoad6" HorizontalAlignment="Left" Margin="521,157,0,0" TextWrapping="Wrap" Text="0,05" VerticalAlignment="Top" Width="83"/>
+        <TextBox x:Name="InputLoad7" HorizontalAlignment="Left" Margin="521,181,0,0" TextWrapping="Wrap" Text="0,05" VerticalAlignment="Top" Width="83"/>
+        <TextBox x:Name="InputLoad8" HorizontalAlignment="Left" Margin="521,205,0,0" TextWrapping="Wrap" Text="0,15" VerticalAlignment="Top" Width="83"/>
+        <TextBox x:Name="InputLoad9" HorizontalAlignment="Left" Margin="521,229,0,0" TextWrapping="Wrap" Text="0,20" VerticalAlignment="Top" Width="83"/>
+        <TextBox x:Name="InputLoad10" HorizontalAlignment="Left" Margin="521,253,0,0" TextWrapping="Wrap" Text="0,05" VerticalAlignment="Top" Width="83"/>
+
+        <!-- Эдит количества обработчиков -->
+        <Label Content="Количество обработчиков:" HorizontalAlignment="Left" Margin="9,279,0,0" VerticalAlignment="Top"
+            Foreground="White" FontFamily="Arial" Width="197" HorizontalContentAlignment="Right"/>
+        <TextBox x:Name="InputHandlerCount" HorizontalAlignment="Left" Margin="211,282,0,0" TextWrapping="Wrap" Text="4" VerticalAlignment="Top" Width="123"/>
+
+        <!-- Эдит количества обработчиков -->
+        <Label Content="Размер очереди:" HorizontalAlignment="Left" Margin="9,303,0,0" VerticalAlignment="Top"
+            Foreground="White" FontFamily="Arial" Width="197" HorizontalContentAlignment="Right"/>
+        <TextBox x:Name="InputQueueSize" HorizontalAlignment="Left" Margin="211,306,0,0" TextWrapping="Wrap" Text="100" VerticalAlignment="Top" Width="123"/>
+
+        <!-- Начать обработку -->
+        <Label Content="Скорость моделирования:" HorizontalAlignment="Left" Margin="433,293,0,0" VerticalAlignment="Top"
+            Foreground="White" FontFamily="Arial" Width="171" HorizontalContentAlignment="Right"/>
+        <TextBox x:Name="InputSpeed" HorizontalAlignment="Left" Margin="433,322,0,0" TextWrapping="Wrap" Text="5" VerticalAlignment="Top" Width="171"/>
+        <Button Content="Запустить" HorizontalAlignment="Left" Margin="433,349,0,0" FontFamily="Arial" VerticalAlignment="Top" Width="83" Height="44" Click="Start_Click"
+                Background="#333333" Foreground="White"/>
+
+        <!-- Режим работыы очередей -->
+        <RadioButton Content="Единственная очередь" HorizontalAlignment="Left" Margin="213,329,0,0" VerticalAlignment="Top" Foreground="White" FontFamily="Arial" 
+                     FontSize="11" VerticalContentAlignment="Center" Name="InputSingleQueueMode" IsChecked="True"/>
+        <RadioButton Content="Несколько очередей" HorizontalAlignment="Left" Margin="213,348,0,0" VerticalAlignment="Top" Foreground="White" FontFamily="Arial"
+                     FontSize="11" VerticalContentAlignment="Center"/>
+
+        <!-- Множитель заявок -->
+        <!-- 
+        <Label Content="Множитель заявок:" HorizontalAlignment="Left" Margin="48,388,0,0" VerticalAlignment="Top"
+            Foreground="White" FontFamily="Arial" Width="158" HorizontalContentAlignment="Right"/>
+        <TextBox x:Name="InputCoefficient" HorizontalAlignment="Left" Margin="211,391,0,0" TextWrapping="Wrap" Text="1" VerticalAlignment="Top" Width="123"/>
+    -->
+
+        <!-- Результаты моделирования -->
+        <Label Name="ResultLabel" Content="Результат" HorizontalAlignment="Left" Margin="640,10,0,0" VerticalAlignment="Top"
+            Foreground="White" FontFamily="Arial" Width="83" HorizontalContentAlignment="Center"/>
+        <ProgressBar Name="ResultProgress" HorizontalAlignment="Left" Height="10" Margin="640,39,0,0" VerticalAlignment="Top" Width="700"/>
+
+        <!-- Информация о моделировании -->
+        <Label Content="Сгенерировано заявок:" HorizontalAlignment="Left" Margin="640,54,0,0" VerticalAlignment="Top"
+            Foreground="White" FontFamily="Arial" Width="160" HorizontalContentAlignment="Right"/>
+        <Label Content="Обработано заявок:" HorizontalAlignment="Left" Margin="640,103,0,0" VerticalAlignment="Top"
+            Foreground="White" FontFamily="Arial" Width="160" HorizontalContentAlignment="Right"/>
+        <Label Content="Среднее время ожидания:" HorizontalAlignment="Left" Margin="640,151,0,0" VerticalAlignment="Top"
+            Foreground="White" FontFamily="Arial" Width="160" HorizontalContentAlignment="Right"/>
+        <Label Content="Не обработано заявок:" HorizontalAlignment="Left" Margin="640,127,0,0" VerticalAlignment="Top"
+            Foreground="White" FontFamily="Arial" Width="160" HorizontalContentAlignment="Right"/>
+        <Label Content="Заявок в очереди:" HorizontalAlignment="Left" Margin="640,78,0,0" VerticalAlignment="Top"
+            Foreground="White" FontFamily="Arial" Width="160" HorizontalContentAlignment="Right"/>
+
+        <Label Name="OutputGenerateCount" Content="-" HorizontalAlignment="Left" Margin="805,54,0,0" VerticalAlignment="Top"
+            Foreground="White" FontFamily="Arial" Width="160" HorizontalContentAlignment="Left"/>
+        <Label Name="OutputProcessed" Content="-" HorizontalAlignment="Left" Margin="805,103,0,0" VerticalAlignment="Top"
+            Foreground="White" FontFamily="Arial" Width="160" HorizontalContentAlignment="Left"/>
+        <Label Name="OutputAverageAge" Content="-" HorizontalAlignment="Left" Margin="805,151,0,0" VerticalAlignment="Top"
+            Foreground="White" FontFamily="Arial" Width="160" HorizontalContentAlignment="Left"/>
+        <Label Name="OutputUnprocessed" Content="-" HorizontalAlignment="Left" Margin="805,127,0,0" VerticalAlignment="Top"
+            Foreground="White" FontFamily="Arial" Width="160" HorizontalContentAlignment="Left"/>
+        <Label x:Name="OutputQueueStatus" Content="-" HorizontalAlignment="Left" Margin="805,78,0,0" VerticalAlignment="Top"
+            Foreground="White" FontFamily="Arial" Width="160" HorizontalContentAlignment="Left"/>
+
+        <!-- Разделитель -->
+        <Rectangle HorizontalAlignment="Left" Height="484" Margin="618,0,0,0" Stroke="White" VerticalAlignment="Center" Width="1"/>
+
+        <!-- Виджеты времени -->
+        <Label Content="Абсолютное время:" HorizontalAlignment="Left" Margin="990,54,0,0" VerticalAlignment="Top"
+            Foreground="White" FontFamily="Arial" Width="160" HorizontalContentAlignment="Right"/>
+        <Label Content="Относительное время:" HorizontalAlignment="Left" Margin="990,78,0,0" VerticalAlignment="Top"
+            Foreground="White" FontFamily="Arial" Width="160" HorizontalContentAlignment="Right"/>
+        <Label Name="OutputAbsoluteTime" Content="-" HorizontalAlignment="Left" Margin="1155,54,0,0" VerticalAlignment="Top"
+            Foreground="White" FontFamily="Arial" Width="160" HorizontalContentAlignment="Left"/>
+        <Label Name="OutputRelativeTime" Content="-" HorizontalAlignment="Left" Margin="1155,78,0,0" VerticalAlignment="Top"
+            Foreground="White" FontFamily="Arial" Width="160" HorizontalContentAlignment="Left"/>
+
+        <!-- Остановка симуляции -->
+        <Button Content="Остановить" HorizontalAlignment="Left" Margin="521,349,0,0" FontFamily="Arial" VerticalAlignment="Top" Width="83" Height="44" Click="Stop_Click"
+            Background="#333333" Foreground="White"/>
+
+        <!-- Графики -->
+
+    </Grid>
+</Window>
