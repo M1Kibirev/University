@@ -1,0 +1,25 @@
+﻿<Window x:Class="lab5.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:lab5"
+        mc:Ignorable="d"
+        Title="SP-NET"
+        Icon="C:\Users\mikib\OneDrive\Рабочий стол\security\security.ico"
+        SizeToContent="WidthAndHeight">
+    <Grid Width="800" Height="800" Background="DimGray">
+
+        <StackPanel Orientation="Horizontal" Margin="20,5,20,765">
+            <TextBox Name="wEncryptable" Width="200" Margin="0,0,5,0" FontFamily="Arial" FontSize="16" VerticalContentAlignment="Center"/>
+            <Button Content="Зашифровать" Width="100" Margin="0,0,5,0" FontFamily="Arial" Click="Encrypte_Click"/>
+            <TextBox Name="wDecryptable" Width="200" Margin="0,0,5,0" FontFamily="Arial" FontSize="16" VerticalContentAlignment="Center"/>
+            <Button Content="Расшифровать" Width="100" Margin="0,0,5,0" FontFamily="Arial" Click="Decrypte_Click"/>
+            <Button Content="Создать SP-сеть" Width="140" Margin="0,0,5,0" FontFamily="Arial" Click="CreateSpNet_Click"/>
+            
+        </StackPanel>
+
+        <ListBox SelectionMode="Extended" Name="wOutput" Margin="20,40,20,5" FontFamily="Arial" FontSize="14"/>
+
+    </Grid>
+</Window>

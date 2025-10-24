@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "dgSpecHash": "JfABVY6WI48=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\mikib\\OneDrive\\Рабочий стол\\security\\lab3\\lab3.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\mikib\\.nuget\\packages\\mathnet.numerics\\5.0.0\\mathnet.numerics.5.0.0.nupkg.sha512"
+  ],
+  "logs": []
+}

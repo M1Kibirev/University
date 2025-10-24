@@ -1,0 +1,12 @@
+{
+  "version": 2,
+  "dgSpecHash": "iAlb47feClY=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\mikib\\OneDrive\\Рабочий стол\\modeling\\lab5\\lab5.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\mikib\\.nuget\\packages\\oxyplot.core\\2.2.0\\oxyplot.core.2.2.0.nupkg.sha512",
+    "C:\\Users\\mikib\\.nuget\\packages\\oxyplot.wpf\\2.2.0\\oxyplot.wpf.2.2.0.nupkg.sha512",
+    "C:\\Users\\mikib\\.nuget\\packages\\oxyplot.wpf.shared\\2.2.0\\oxyplot.wpf.shared.2.2.0.nupkg.sha512"
+  ],
+  "logs": []
+}

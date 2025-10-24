@@ -1,0 +1,435 @@
+﻿<Window x:Class="lab5.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:lab5"
+        xmlns:oxy="http://oxyplot.org/wpf"
+        mc:Ignorable="d"
+        SizeToContent="WidthAndHeight"
+        WindowState="Maximized"
+        WindowStyle="None"
+        Icon="C:\Users\mikib\OneDrive\Рабочий стол\modeling\cube.ico"
+        Title="Система социального анализа">
+
+    <Grid Height="1080px"
+          Width="1920px"
+          Background="Beige">
+        <Grid.RowDefinitions>
+            <RowDefinition/>
+            <RowDefinition/>
+        </Grid.RowDefinitions>
+
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="375"/>
+            <ColumnDefinition Width="395"/>
+            <ColumnDefinition Width="540"/>
+            <ColumnDefinition Width="540"/>
+            <ColumnDefinition Width="70"/>
+        </Grid.ColumnDefinitions>
+
+        <Button HorizontalAlignment="Center"
+                VerticalAlignment="Top"
+                Margin="0,10,0,0"
+                Width="50"
+                Grid.Column="4"
+                Background="Transparent"
+                BorderBrush="Transparent"
+                Click="Close_Click"
+                Height="50">
+            <Image Source="C:\Users\mikib\OneDrive\Рабочий стол\modeling\lab5\close.png"/>
+        </Button>
+
+        <Button HorizontalAlignment="Center"
+                VerticalAlignment="Top"
+                Margin="0,60,0,0"
+                Width="50"
+                Grid.Column="4"
+                Background="Transparent"
+                BorderBrush="Transparent"
+                Click="Collapse_Click"
+                Height="50">
+            <Image Source="C:\Users\mikib\OneDrive\Рабочий стол\modeling\lab5\collapse.png" Margin="9"/>
+        </Button>
+
+        <StackPanel Margin="10,37,10,0"
+                    Grid.Column="0"
+                    Orientation="Vertical"
+                    VerticalAlignment="Top" Height="1006" Grid.RowSpan="2">
+
+            <Label Content="Численность населения"
+                   FontFamily="Consolas"
+                   FontSize="18"
+                   HorizontalAlignment="Center"/>
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                <Label Content="0-10"
+                       FontFamily="Consolas"
+                       FontSize="18"
+                       Width="60"
+                       HorizontalContentAlignment="Right"/>
+                <Slider x:Name="Population0_10Slider"
+                        Minimum="0"
+                        Maximum="100"
+                        Width="220"
+                        Height="18"
+                        ValueChanged="Slider_ValueChanged"/>
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                <Label Content="10-20"
+                       FontFamily="Consolas"
+                       FontSize="18"
+                       Width="60"
+                       HorizontalContentAlignment="Right"/>
+                <Slider x:Name="Population10_20Slider" Minimum="0" Maximum="100" Width="220" Height="18" ValueChanged="Slider_ValueChanged"/>
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal"
+                        HorizontalAlignment="Center">
+                <Label Content="20-30"
+                       FontFamily="Consolas"
+                       FontSize="18"
+                       Width="60"
+                       HorizontalContentAlignment="Right"/>
+                <Slider x:Name="Population20_30Slider"
+                        Minimum="0"
+                        Maximum="100"
+                        Width="220"
+                        Height="18"
+                        ValueChanged="Slider_ValueChanged"/>
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                <Label Content="30-40" FontFamily="Consolas" FontSize="18" Width="60" HorizontalContentAlignment="Right"/>
+                <Slider x:Name="Population30_40Slider" Minimum="0" Maximum="100" Width="220" Height="18" ValueChanged="Slider_ValueChanged"/>
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                <Label Content="40-50" FontFamily="Consolas" FontSize="18" Width="60" HorizontalContentAlignment="Right"/>
+                <Slider x:Name="Population40_50Slider" Minimum="0" Maximum="100" Width="220" Height="18" ValueChanged="Slider_ValueChanged"/>
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                <Label Content="50-60" FontFamily="Consolas" FontSize="18" Width="60" HorizontalContentAlignment="Right"/>
+                <Slider x:Name="Population50_60Slider" Minimum="0" Maximum="100" Width="220" Height="18" ValueChanged="Slider_ValueChanged"/>
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                <Label Content="60-70" FontFamily="Consolas" FontSize="18" Width="60" HorizontalContentAlignment="Right"/>
+                <Slider x:Name="Population60_70Slider" Minimum="0" Maximum="100" Width="220" Height="18" ValueChanged="Slider_ValueChanged"/>
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                <Label Content="70-80" FontFamily="Consolas" FontSize="18" Width="60" HorizontalContentAlignment="Right"/>
+                <Slider x:Name="Population70_80Slider" Minimum="0" Maximum="100" Width="220" Height="18" ValueChanged="Slider_ValueChanged"/>
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                <Label Content="80-90" FontFamily="Consolas" FontSize="18" Width="60" HorizontalContentAlignment="Right"/>
+                <Slider x:Name="Population80_90Slider" Minimum="0" Maximum="100" Width="220" Height="18" ValueChanged="Slider_ValueChanged"/>
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                <Label Content="90+" FontFamily="Consolas" FontSize="18" Width="60" HorizontalContentAlignment="Right"/>
+                <Slider x:Name="Population90PlusSlider" Minimum="0" Maximum="100" Width="220" Height="18" ValueChanged="Slider_ValueChanged"/>
+            </StackPanel>
+
+            <Label Content="Тип возрастной структуры"
+                       FontFamily="Consolas"
+                       FontSize="16"
+                       HorizontalContentAlignment="Center"
+                       VerticalContentAlignment="Center"
+                       Width="230"/>
+
+            <Button Click="Progressive_Click"
+                    Content="Прогрессивный"
+                    Width="230"
+                    Margin="2"
+                    FontFamily="Consolas"
+                    FontSize="16"
+                    Background="Transparent"
+                    BorderThickness="1"/>
+
+            <Button Click="Stationary_Click"
+                    Content="Стационарный"
+                    Width="230"
+                    Margin="2"
+                    FontFamily="Consolas"
+                    FontSize="16"
+                    Background="Transparent"
+                    BorderThickness="1"/>
+
+            <Button Click="Regressive_Click"
+                        Content="Регрессивный"
+                        Width="230"
+                        Margin="2"
+                        FontFamily="Consolas"
+                        FontSize="16"
+                        Background="Transparent"
+                        BorderThickness="1"/>
+
+            <Label Content="Половое соотношение"
+                   FontFamily="Consolas"
+                   FontSize="16"
+                   HorizontalContentAlignment="Center"
+                   VerticalContentAlignment="Center"
+                   Width="230"/>
+
+            <StackPanel Orientation="Horizontal" Width="230">
+                <Label Content="М" FontFamily="Consolas" FontSize="16" Width="20"/>
+                <Slider x:Name="GenderSlider" Minimum="0" Maximum="100" Value="50" Width="190" Height="18"/>
+                <Label Content="Ж" FontFamily="Consolas" FontSize="16" Width="20"/>
+            </StackPanel>
+
+            <Label Content="Численность населения"
+                   FontFamily="Consolas"
+                   FontSize="16"
+                   HorizontalContentAlignment="Center"
+                   VerticalContentAlignment="Center"
+                   Width="230"/>
+
+            <TextBox x:Name="PopulationSizeTextBox"
+                     Text="8000000"
+                     Background="Transparent"
+                     BorderBrush="Black"
+                     BorderThickness="0.5"
+                     Width="230"
+                     FontFamily="Consolas"
+                     FontSize="16"/>
+
+            <Label Content="Коэффициент смертности"
+                           FontFamily="Consolas"
+                           FontSize="16"
+                           HorizontalContentAlignment="Center"
+                           VerticalContentAlignment="Center"
+                           Width="230"/>
+
+            <TextBox x:Name="DeathRateTextBox"
+                     Text="0,0086"
+                     Background="Transparent"
+                     BorderBrush="Black"
+                     BorderThickness="0.5"
+                     Width="230"
+                     FontFamily="Consolas"
+                     FontSize="16"/>
+
+            <Label Content="Коэффициент рождаемости/ж"
+                    FontFamily="Consolas"
+                    FontSize="16"
+                    HorizontalContentAlignment="Center"
+                    VerticalContentAlignment="Center"
+                    Width="230"/>
+
+            <TextBox x:Name="BirthRateTextBox"
+                     Text="0,0174"
+                     Background="Transparent"
+                     BorderBrush="Black"
+                     BorderThickness="0.5"
+                     Width="230"
+                     FontFamily="Consolas"
+                     FontSize="16"/>
+
+            <Label Content="Средняя заработная плата"
+                    FontFamily="Consolas"
+                    FontSize="16"
+                    HorizontalContentAlignment="Center"
+                    VerticalContentAlignment="Center"
+                    Width="230"/>
+
+            <TextBox x:Name="AverageSalaryTextBox"
+                        Text="30500"
+                        Background="Transparent"
+                        BorderBrush="Black"
+                        BorderThickness="0.5"
+                        Width="230"
+                        FontFamily="Consolas"
+                        FontSize="16"/>
+
+            <Label Content="Процент налогообложения"
+                    FontFamily="Consolas"
+                    FontSize="16"
+                    HorizontalContentAlignment="Center"
+                    VerticalContentAlignment="Center"
+                    Width="230"/>
+
+            <TextBox x:Name="TaxTextBox"
+                        Text="0,13"
+                        Background="Transparent"
+                        BorderBrush="Black"
+                        BorderThickness="0.5"
+                        Width="230"
+                        FontFamily="Consolas"
+                        FontSize="16"/>
+
+            <Label Content="Обеспечение пенсонеров"
+                   FontFamily="Consolas"
+                   FontSize="16"
+                   HorizontalContentAlignment="Center"
+                   VerticalContentAlignment="Center"
+                   Width="230"/>
+
+            <TextBox x:Name="PensionTextBox"
+                     Text="10000"
+                     Background="Transparent"
+                     BorderBrush="Black"
+                     BorderThickness="0.5"
+                     Width="230"
+                     FontFamily="Consolas"
+                     FontSize="16"/>
+
+            <Label Content="Обеспечение детей"
+                   FontFamily="Consolas"
+                   FontSize="16"
+                   HorizontalContentAlignment="Center"
+                   VerticalContentAlignment="Center"
+                   Width="230"/>
+
+            <TextBox x:Name="ChildTextBox"
+                     Text="9000"
+                     Background="Transparent"
+                     BorderBrush="Black"
+                     BorderThickness="0.5"
+                     Width="230"
+                     FontFamily="Consolas"
+                     FontSize="16"/>
+
+            <RadioButton x:Name="VolterraLotkaRadioButton"
+                         Content="Модель Вольтерра-Лотка"
+                         FontFamily="Consolas"
+                         FontSize="16"
+                         HorizontalAlignment="Center"
+                         Margin="5,20,5,5"/>
+
+            <RadioButton x:Name="VerhulstPierlRadioButton"
+                         Content="Модель Ферхюльста-Пирла"
+                         FontFamily="Consolas"
+                         FontSize="16"
+                         HorizontalAlignment="Center"
+                         Margin="5"/>
+
+            <Button Click="Start_Click"
+                    Content="Запустить"
+                    Width="230"
+                    Height="40"
+                    Margin="2"
+                    FontFamily="Consolas"
+                    FontSize="22"
+                    Background="Transparent"
+                    BorderThickness="1"/>
+
+            <Button Click="Reset_Click"
+                    Content="Сбросить"
+                    Width="230"
+                    Height="40"
+                    Margin="2"
+                    FontFamily="Consolas"
+                    FontSize="22"
+                    Background="Transparent"
+                    BorderThickness="1"/>
+
+        </StackPanel>
+
+        <StackPanel Orientation="Vertical"
+                    Grid.Column="1"
+                    Margin="10,381,10,0"
+                    VerticalAlignment="Top" Height="318" Grid.RowSpan="2">
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Label Content="Численность населения:"
+                       FontFamily="Consolas"
+                       FontSize="16"/>
+                <Label x:Name="PopulitySizeLabel" Width="130" FontFamily="Consolas" FontSize="16"/>
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Label Content="Количество трудоспособных:"
+                   FontFamily="Consolas"
+                   FontSize="16"/>
+                <Label x:Name="WorkableSizeLabel" Width="130" FontFamily="Consolas" FontSize="16"/>
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Label Content="Количество детей:"
+                   FontFamily="Consolas"
+                   FontSize="16"/>
+                <Label x:Name="ChildSizeLabel" Width="130" FontFamily="Consolas" FontSize="16"/>
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Label Content="Количество пенсионеров:"
+                       FontFamily="Consolas"
+                       FontSize="16"/>
+                <Label x:Name="PensionerSizeLabel" Width="130" FontFamily="Consolas" FontSize="16"/>
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,20,0,0">
+                <Label Content="Прирост населения:"
+                       FontFamily="Consolas"
+                       FontSize="16"/>
+                <Label x:Name="DynamicSizeLabel" Width="130" FontFamily="Consolas" FontSize="16"/>
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,20,0,0">
+                <Label Content="Обеспечение пенсионеров:"
+                       FontFamily="Consolas"
+                       FontSize="16"/>
+                <Label x:Name="PensionStatusLabel" Width="130" FontFamily="Consolas" FontSize="16"/>
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Label Content="Обеспечение детей:"
+                       FontFamily="Consolas"
+                       FontSize="16"/>
+                <Label x:Name="ChildStatusLabel" Width="130" FontFamily="Consolas" FontSize="16"/>
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,20,0,0">
+                <Label Content="Количество мужчин:"
+                       FontFamily="Consolas"
+                       FontSize="16"/>
+                <Label x:Name="MalePopulityLabel" Width="130" FontFamily="Consolas" FontSize="16"/>
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Label Content="Количество женщин:"
+                       FontFamily="Consolas"
+                       FontSize="16"/>
+                <Label x:Name="FemalePopulityLabel" Width="130" FontFamily="Consolas" FontSize="16"/>
+            </StackPanel>
+
+        </StackPanel>
+
+        <oxy:PlotView x:Name="WorkerGraphic"
+                      Grid.Column="2"
+                      Grid.Row="0"
+                      Margin="10,10,10,10"
+                      BorderBrush="Black"
+                      BorderThickness="1"
+                      Model="{Binding WorkerModel}"/>
+
+        <oxy:PlotView x:Name="DynamicGraphic"
+                      Grid.Column="2"
+                      Grid.Row="1"
+                      Margin="10,10,10,10"
+                      BorderBrush="Black"
+                      BorderThickness="1"
+                      Model="{Binding DynamicModel}"/>
+
+        <oxy:PlotView x:Name="PensionGraphic"
+                      Grid.Column="3"
+                      Grid.Row="0"
+                      Margin="10,10,10,10"
+                      BorderBrush="Black"
+                      BorderThickness="1"
+                      Model="{Binding PensionModel}"/>
+
+        <oxy:PlotView x:Name="ChildGraphic"
+                      Grid.Column="3"
+                      Grid.Row="1"
+                      Margin="10,10,10,10"
+                      BorderBrush="Black"
+                      BorderThickness="1"
+                      Model="{Binding ChildModel}"/>
+    </Grid>
+</Window>

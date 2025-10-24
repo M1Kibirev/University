@@ -1,0 +1,78 @@
+﻿<Window
+    x:Class="lab4.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:local="clr-namespace:lab4"
+    mc:Ignorable="d"
+    Title="Монте-Карло"
+    Icon="C:\Users\mikib\OneDrive\Рабочий стол\modeling\cube.ico"
+    SizeToContent="WidthAndHeight">
+
+    <Grid 
+        Height="400"
+        Width="600"
+        Background="DimGray">
+        
+        <StackPanel
+            Orientation="Vertical"
+            Margin="10">
+
+            <StackPanel
+                Orientation="Horizontal"
+                Margin="5"
+                HorizontalAlignment="Center">
+
+                <Label
+                    Content="Длина последовательности:"
+                    FontFamily="Arial"
+                    FontSize="16"
+                    Foreground="White"
+                    HorizontalContentAlignment="Center"
+                    VerticalContentAlignment="Center"/>
+
+                <TextBox
+                    x:Name="SizeTextBox"
+                    Height="30"
+                    Width="90"
+                    FontFamily="Arial"
+                    FontSize="16"
+                    VerticalContentAlignment="Center"/>
+
+                <Label
+                    Content="Количество итераций:"
+                    FontFamily="Arial"
+                    FontSize="16"
+                    Foreground="White"
+                    HorizontalContentAlignment="Center"
+                    VerticalContentAlignment="Center"/>
+
+                <TextBox
+                    x:Name="CountTextBox"
+                    Height="30"
+                    Width="90"
+                    FontFamily="Arial"
+                    FontSize="16"
+                    VerticalContentAlignment="Center"/>
+
+            </StackPanel>
+
+            <Button
+                x:Name="LaunchButton"
+                Click="LaunchButton_Click"
+                Content="Запустить"
+                Height="30"
+                Margin="5"
+                FontFamily="Arial"
+                FontSize="16"
+                HorizontalContentAlignment="Center"/>
+
+            <ListView
+                x:Name="OutputListView"
+                Margin="5"
+                Height="290"/>
+
+        </StackPanel>
+    </Grid>
+</Window>
